@@ -1,0 +1,559 @@
+# util/agent.py
+
+## VirxERLU(BaseAgent)
+
+### tournament
+
+Default: `False`
+Use: When `True`, it disables debugging. Set to `True` when you aren't going to be debugging your bot.
+
+Notes: You MUST set this value by hand before you launch you bot.
+
+### gravity
+
+The current gravity represented by a `Vector`, based on the current mutator settings.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### boost_accel
+
+The current boost acceleration represented by a number, based on the current mutator settings.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### friends
+
+A list of the bot's teammates. Each bot is represented by a `car_object`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### foes
+
+A list of the bot's foes. Each bot is represented by a `car_object`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### me
+
+This is the bot represented by a `car_object`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### ball_to_goal
+
+The distance from the ball to the bot's goal.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### ball
+
+This is the ball, as represented by a `ball_object`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### game
+
+This is miscellaneous game information, as represented by a `game_object`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### boosts
+
+A list of the field's boost pads. Each boost pad is represented by a `boost_object`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### friend_goal
+
+Your bot's goal, as represented by a `goal_object`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### foe_goal
+
+The enemy team's goal, as represented by a `goal_object`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### stack
+
+This is a list of routines that the bot is to run. The last routine in this list is ran (it's a "first in, last out" system).
+
+Notes: Use `push(self, routine)` and `pop(self)` to modify this value.
+
+### time
+
+The amount of time the game has been running for.
+
+Notes: This value isn't meant to be modified by your bot. It's a shortcut for `game.time`.  
+
+### controller
+
+This is the controls that are to be returned from the bot. Everything is defaulted to either `0` or `False` every tick.
+
+### kickoff_done
+
+Whether or not the kickoff routine is done. If this is `False` and the stack is clear (use `is_clear(self)`), then you should push a kickoff routine to the stack using `push(self, routine)`.
+
+Example:
+
+```python
+if self.kickoff_done:
+    pass  # Run the main code here
+elif not self.is_clear():
+    self.push(routines.generic_kickoff())  # Push a kickoff routine to the stack
+# Don't change anything
+```
+
+Notes: This value isn't meant to be modified by your bot.
+
+### shooting
+
+Whether or not the bot is shooting the ball.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### odd_tick
+
+This can be `0`, `1`, `2`, or `3`. Use this for things that don't have to be called every tick.
+
+Example:
+
+```python
+# This is ran at 30 tps
+if self.odd_tick == 0:
+    pass
+
+# This is ran at 60 tps
+if self.odd_tick % 2 == 0:
+    pass
+```
+
+Notes: This value isn't meant to be modified by your bot.
+
+### push(self, routine)
+
+Pushes (adds) a routine to the end of the stack, where it will be executed.
+
++ `routine` - A routine from `util/routines.py`
+
+### pop(self)
+
+Pops (removes) the last routine in `stack`.
+
+### line(self, start, end, color=None)
+
+Draws a line from `start` to `end`, with a color as defined by `color`.
+
++ `start` - A `Vector` that represents the starting point of the line.
++ `end` - A `Vector` that represents the ending point of the line.
++ `color` - A list, tuple, or pre-made color (see [this wiki page](https://github.com/RLBot/RLBot/wiki/Rendering#renderercreate_color-and-other-colors)) - if you don't define a color, it will default to grey.
+
+### polyline(self, vectors, color=None)
+
+Draws a line with multiple points as defined by `vectors`, with a color as defined by `color`
+
++ `vectors` - A list or tuple of `Vector`s that represents each of the points in the line.
++ `color` - A list, tuple, or pre-made color (see [this wiki page](https://github.com/RLBot/RLBot/wiki/Rendering#renderercreate_color-and-other-colors)) - if you don't define a color, it will default to grey.
+
+### print(self, item)
+
+Prints `item` to the console, along with the name of the bot and which team the bot is on.
+
++ `item` - Any value that can be converted to a string.
+
+### dbg_3d(self, item)
+
+Shows `item` in-game, at the bot's location.
+
++ `item` - Any value that can be converted to a string.
+
+### dbg_2d(self, item)
+
+Shows `item` in-game, on the user's screen.
+
++ `item` - Any value that can be converted to a string.
+
+### clear(self)
+
+Clears the stack.
+
+### is_clear(self)
+
+Returns if the stack is empty or not.
+
+## car_object
+
+### location
+
+The car's location, represented by a `Vector`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### orientation
+
+The car's orientation, represented by a `Matrix3`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### velocity
+
+The car's velocity, represented by a `Vector`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### angular_velocity
+
+The car's angular velocity, represented by a `Vector`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### demolished
+
+Whether or not the car is demolished.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### airborne
+
+Whether or not the car is airborne.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### supersonic
+
+Whether or not the car is supersonic.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### jumped
+
+Whether or not the car has jumped.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### doublejumped
+
+Whether or not car has double jumped.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### boost
+
+The amount of boost the car has, from 0 to 100.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### index
+
+The index of the car.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### hitbox
+
+The hitbox of the car, represented by a `hitbox_object`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### offset
+
+The hitbox's offset on the car, represented by a `Vector`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### forward
+
+A normalized `Vector` pointing forwards relative to the cars orientation and location.
+
+Notes: This value isn't meant to be modified by your bot. This is also an alias of `orientation.forward`.
+
+### left
+
+A normalized `Vector` pointing left relative to the cars orientation and location.
+
+Notes: This value isn't meant to be modified by your bot. This is also an alias of `orientation.left`.
+
+### up
+
+A normalized `Vector` pointing up relative to the cars orientation and location.
+
+Notes: This value isn't meant to be modified by your bot. This is also an alias of `orientation.up`.
+
+### local(self, value)
+
+Localizes a value according to the car's orientation. Returns a `Vector`. Don't use this unless you know what you're doing - you should look into `local_velocity(self, velocity=None)` and `local_location(self, location)`.
+
++ `value` - A value rooted in the center of the field to be localized.
+
+### local_velocity(self, velocity=None)
+
+Localizes a velocity according to the car's orientation. Returns a `Vector`.
+
++ x is the velocity forwards (+) or backwards (-) relative to the car.
++ y is the velocity to the left (-) or right (+) relative to the car.
++ z if the velocity upwards (+) or downwards (-) relative to the car.
+
++ `velocity` - A velocity `Vector`. If a value isn't passed, it will default to the car's own velocity.
+
+### local_location(self, location)
+
+Localizes a location according to the car's orientation. Returns a `Vector`.
+
++ x is how far the location is forwards (+) or backwards (-) relative to the car.
++ y is how far the location is to the left (-) or right (+) relative to the car.
++ z is how far the location is upwards (+) or downwards (-) relative to the car.
+
++ `location` - A location `Vector`.
+
+## hitbox_object
+
+### length
+
+The length of the hitbox.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### width
+
+The width of the hitbox.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### height
+
+The height of the hitbox.
+
+Notes: This value isn't meant to be modified by your bot.
+
+## boost_object
+
+### index
+
+The index of the boost pad.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### location
+
+The location of the boost pad, represented by a `Vector`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### active
+
+Whether or not the boost pad is active, and a bot can pick it up.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### large
+
+Whether or not the boost pad is large.
+
+Notes: This value isn't meant to be modified by your bot.
+
+## goal_object
+
+### location
+
+The center of the goal, represented by a `Vector`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### left_post
+
+The center of the left post, represented by a `Vector`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### right_post
+
+The center of the right post, represented by a `Vector`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+## game_object
+
+### time
+
+The seconds elapsed since the game started.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### time_remaining
+
+The second remaining in the game.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### overtime
+
+Whether or not the game is in overtime.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### round_active
+
+Whether or not the game is active.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### kickoff
+
+Whether or not the game is in it's 3 second kickoff pause.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### match_ended
+
+Whether or not the match has ended.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### friend_score
+
+The bot's team score.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### foe_score
+
+The bot's enemy score.
+
+Notes: This value isn't meant to be modified by your bot.
+
+## Matrix3
+
+The Matrix3's sole purpose is to convert roll, pitch, and yaw data from the gametickpacket into an orientation matrix.
+
+### data
+
+A tuple of the `(forward, left, up)` determined by the input data.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### forward
+
+Equivalent to `data[0]`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### left
+
+Equivalent to `data[1]`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### up
+
+Equivalent to `data[2]`.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### dot(self, vector)
+
+Localizes a vector rooted in the center of the field, and returns a `Vector`.
+
++ `vector` - A vector rooted in the center of the field.
+
+## Vector
+
+Vector supports 1D, 2D and 3D Vectors, as well as calculations between them
+
+### x
+
+The X coordinate. Defaults to 0.
+
+### y
+
+The Y coordinate. Defaults to 0.
+
+### z
+
+The Z coordinate. Defaults to 0.
+
+### int(self)
+
+Returns the vector but all the coordinates are integers.
+
+### tuple(self)
+
+Returns a tuple of `(x, y, z)`.
+
+### list(self)
+
+Returns a list of `[x, y, z]`.
+
+### magnitude(self)
+
+Returns the distance from the vector to `(0, 0, 0)`, aka the vector's Euclidean length.
+
+### normalize(self, return_magnitude=False)
+
+Returns a `Vector` that shares the same direction but has a length of 1.
+
++ `return_magnitude` - If `True`, the method will return the normalized vector and the original vector's length. Used for optimization.
+
+### dot(self, value)
+
+Returns the dot product of the 2 vectors.
+
++ `value` - A `Vector`.
+
+### cross(self, value)
+
+Returns the cross product of the 2 vectors.
+
++ `value` - A `Vector`.
+
+### flatten(self)
+
+Returns a `Vector` that has had it's z coordinate set to 0.
+
+### copy(self)
+
+Returns a copy of the vector.
+
+### angle2D(self, value)
+
+Returns the angle (in radians) between the 2 vectors after they've been flattened.
+
++ `value` - A `Vector`.
+
+### angle(self, value)
+
+Returns the angle (in radians) between the 2 vectors.
+
++ `value` - A `Vector`.
+
+### rotate(self, angle)
+
+Returns the vector, but rotated by `angle` radians.
+
++ `angle` - Number of radians to rotate the vector by.
+
+### clamp(self, start, end)
+
+Returns the Vector's direction between a `start` and `end` Vector such that `start` < Vector < `end` in terms of clockwise rotation. This is only for the x and y coordinates, not the z.
+
++ `start` - A `Vector`.
++ `end` - A `Vector`.
+
+### dist(self, value)
+
+Returns the distance between the 2 vectors.
+
++ `value` - A `Vector`.
+
+### flat_dist(self, value)
+
+Returns the distance between the 2 vectors, after they've been flattened.
+
++ `value` - A `Vector`.
+
+### cap(self, low, high)
+
+Returns the vector, but all the values in the Vector have been capped between `low` and `high`.
+
++ `low` - A number.
++ `high` - A number.
