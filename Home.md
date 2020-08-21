@@ -2,11 +2,11 @@
 
 ## Documentation
 
-+ [main.py]()
-+ [util/agent.py]()
-+ [util/utils.py]()
-+ [util/tools.py]()
-+ [util/routines.py]()
++ [main.py](https://github.com/VirxEC/VirxERLU/wiki/Main)
++ [util/agent.py](https://github.com/VirxEC/VirxERLU/wiki/Agent)
++ [util/utils.py](https://github.com/VirxEC/VirxERLU/wiki/Utils)
++ [util/tools.py](https://github.com/VirxEC/VirxERLU/wiki/Tools)
++ [util/routines.py](https://github.com/VirxEC/VirxERLU/wiki/Routines)
 
 ## Example bot
 

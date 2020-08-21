@@ -2,7 +2,7 @@
 
 ## find_jump_shot(agent, target, cap_=6)
 
-Returns an instance of `jump_shot` (see `utils/routines.py`) if it could find one. If not, it will return `None`.
+Returns an instance of `jump_shot` ([see `utils/routines.py`](https://github.com/VirxEC/VirxERLU/wiki/Routines#jump_shot)) if it could find one. If not, it will return `None`.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `target` -  A tuple of `Vector`s like `(left, right)`
@@ -10,14 +10,14 @@ Returns an instance of `jump_shot` (see `utils/routines.py`) if it could find on
 
 ## find_any_jump_shot(agent, cap_=3)
 
-Returns an instance of `jump_shot` (see `utils/routines.py`) if it could find one. If not, it will return `None`.
+Returns an instance of `jump_shot` ([see `utils/routines.py`](https://github.com/VirxEC/VirxERLU/wiki/Routines#jump_shot)) if it could find one. If not, it will return `None`.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `cap_` - The max number of seconds into the future that the method should go. Default is 3, max 6.
 
 ## find_double_jump(agent, target, cap_=6)
 
-Returns an instance of `double_jump` (see `utils/routines.py`) if it could find one. If not, it will return `None`.
+Returns an instance of `double_jump` ([see `utils/routines.py`](https://github.com/VirxEC/VirxERLU/wiki/Routines#double_jump)) if it could find one. If not, it will return `None`.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `target` -  A tuple of `Vector`s like `(left, right)`
@@ -25,14 +25,14 @@ Returns an instance of `double_jump` (see `utils/routines.py`) if it could find 
 
 ## find_any_double_jump(agent, cap_=3)
 
-Returns an instance of `double_jump` (see `utils/routines.py`) if it could find one. If not, it will return `None`.
+Returns an instance of `double_jump` ([see `utils/routines.py`](https://github.com/VirxEC/VirxERLU/wiki/Routines#double_jump)) if it could find one. If not, it will return `None`.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `cap_` - The max number of seconds into the future that the method should go. Default is 3, max 6.
 
 ## find_aerial(agent, target, cap_=6)
 
-Returns an instance of `Aerial` (see `utils/routines.py`) if it could find one. If not, it will return `None`.
+Returns an instance of `Aerial` ([see `utils/routines.py`](https://github.com/VirxEC/VirxERLU/wiki/Routines#aerial)) if it could find one. If not, it will return `None`.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `target` -  A tuple of `Vector`s like `(left, right)`
@@ -40,7 +40,7 @@ Returns an instance of `Aerial` (see `utils/routines.py`) if it could find one. 
 
 ## find_any_aerial(agent, cap_=3)
 
-Returns an instance of `Aerial` (see `utils/routines.py`) if it could find one. If not, it will return `None`.
+Returns an instance of `Aerial` ([see `utils/routines.py`](https://github.com/VirxEC/VirxERLU/wiki/Routines#aerial)) if it could find one. If not, it will return `None`.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `cap_` - The max number of seconds into the future that the method should go. Default is 3, max 6.

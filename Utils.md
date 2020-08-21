@@ -7,7 +7,7 @@ Returns a `Vector` describing the acceleration required for a car to reach a tar
 + `target` - A `Vector`.
 + `car` - A `car_object`.
 + `time` - The time the car needs to reach the target by.
-+ `gravity` - The gravity vector. See `gravity` under `VirxERLU` in `util/agent.py`.
++ `gravity` - The gravity vector. [See `gravity` under `VirxERLU` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#gravity).
 
 ## cap(x, low, high)
 
@@ -22,7 +22,7 @@ Returns `x` but capped between `low` and `high`.
 Alters the agent's controller to face a given target. Works for backwards and forwards driving.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
-+ `local_target` - The local location of the target to face. See `local_location` under `car_object` in `util/agent.py`.
++ `local_target` - The local location of the target to face. [See `local_location` under `car_object` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#gravity).
 + `upside_down` - If `True`, then this will have the top of the car face the ground. Only works when airborne.
 
 ## defaultThrottle(agent, target_speed)
@@ -73,7 +73,7 @@ Returns the 2 roots of a quadratic.
 Returns whether or not the ball is still where the shot anticipates it to be.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
-+ `shot` - An instance of a shot routine. See `util/routines.py`.
++ `shot` - An instance of a shot routine. [See `util/routines.py`](https://github.com/VirxEC/VirxERLU/wiki/Routines).
 + `threshold` - A number in unreal units. The higher it is, the more forgiving the function is. Default 100.
 + `target` - A `Vector`. If undefined, it will default to `shot.ball_location`.
 
