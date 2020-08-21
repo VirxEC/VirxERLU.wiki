@@ -22,7 +22,7 @@ Returns `x` but capped between `low` and `high`.
 Alters the agent's controller to face a given target. Works for backwards and forwards driving.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
-+ `local_target` - The local location of the target to face. [See `local_location` under `car_object` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#gravity).
++ `local_target` - The local location of the target to face. [See `local_location` under `car_object` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#local_locationself-location).
 + `upside_down` - If `True`, then this will have the top of the car face the ground. Only works when airborne.
 
 ## defaultThrottle(agent, target_speed)
