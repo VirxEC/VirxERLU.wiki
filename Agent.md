@@ -11,7 +11,7 @@ Notes: You MUST set this value by hand before you launch you bot.
 
 ### gravity
 
-The current gravity represented by a `Vector`, based on the current mutator settings.
+The current gravity represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector), based on the current mutator settings.
 
 Notes: This value isn't meant to be modified by your bot.
 
@@ -23,19 +23,19 @@ Notes: This value isn't meant to be modified by your bot.
 
 ### friends
 
-A list of the bot's teammates. Each bot is represented by a `car_object`.
+A list of the bot's teammates. Each bot is represented by a [`car_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#car_object).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### foes
 
-A list of the bot's foes. Each bot is represented by a `car_object`.
+A list of the bot's foes. Each bot is represented by a [`car_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#car_object).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### me
 
-This is the bot represented by a `car_object`.
+This is the bot represented by a [`car_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#car_object).
 
 Notes: This value isn't meant to be modified by your bot.
 
@@ -47,31 +47,31 @@ Notes: This value isn't meant to be modified by your bot.
 
 ### ball
 
-This is the ball, as represented by a `ball_object`.
+This is the ball, as represented by a [`ball_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#ball_object).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### game
 
-This is miscellaneous game information, as represented by a `game_object`.
+This is miscellaneous game information, as represented by a [`game_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#game_object).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### boosts
 
-A list of the field's boost pads. Each boost pad is represented by a `boost_object`.
+A list of the field's boost pads. Each boost pad is represented by a [`boost_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#boost_object).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### friend_goal
 
-Your bot's goal, as represented by a `goal_object`.
+Your bot's goal, as represented by a [`goal_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#goal_object).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### foe_goal
 
-The enemy team's goal, as represented by a `goal_object`.
+The enemy team's goal, as represented by a [`goal_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#goal_object).
 
 Notes: This value isn't meant to be modified by your bot.
 
@@ -131,6 +131,22 @@ if self.odd_tick % 2 == 0:
 
 Notes: This value isn't meant to be modified by your bot.
 
+### best_shot_value
+
+The offset from the center of the ball that the bot can still hit the ball from.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### future_ball_location_slice
+
+Instead of going to where the ball *is*, the bot will try to be smart and go to where the ball *will be*. Default 180.
+
+### ball_prediction_struct
+
+This is the ball prediction struct. There's 60 slices per second, and the struct goes 6 seconds into the future.
+
+Notes: This value isn't meant to be modified by your bot.
+
 ### push(self, routine)
 
 Pushes (adds) a routine to the end of the stack, where it will be executed.
@@ -145,15 +161,15 @@ Pops (removes) the last routine in `stack`.
 
 Draws a line from `start` to `end`, with a color as defined by `color`.
 
-+ `start` - A `Vector` that represents the starting point of the line.
-+ `end` - A `Vector` that represents the ending point of the line.
++ `start` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) that represents the starting point of the line.
++ `end` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) that represents the ending point of the line.
 + `color` - A list, tuple, or pre-made color (see [this wiki page](https://github.com/RLBot/RLBot/wiki/Rendering#renderercreate_color-and-other-colors)) - if you don't define a color, it will default to grey.
 
 ### polyline(self, vectors, color=None)
 
 Draws a line with multiple points as defined by `vectors`, with a color as defined by `color`
 
-+ `vectors` - A list or tuple of `Vector`s that represents each of the points in the line.
++ `vectors` - A list or tuple of [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector)s that represents each of the points in the line.
 + `color` - A list, tuple, or pre-made color (see [this wiki page](https://github.com/RLBot/RLBot/wiki/Rendering#renderercreate_color-and-other-colors)) - if you don't define a color, it will default to grey.
 
 ### print(self, item)
@@ -186,25 +202,25 @@ Returns if the stack is empty or not.
 
 ### location
 
-The car's location, represented by a `Vector`.
+The car's location, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### orientation
 
-The car's orientation, represented by a `Matrix3`.
+The car's orientation, represented by a [`Matrix3`](https://github.com/VirxEC/VirxERLU/wiki/Agent#matrix3).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### velocity
 
-The car's velocity, represented by a `Vector`.
+The car's velocity, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### angular_velocity
 
-The car's angular velocity, represented by a `Vector`.
+The car's angular velocity, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 Notes: This value isn't meant to be modified by your bot.
 
@@ -252,59 +268,59 @@ Notes: This value isn't meant to be modified by your bot.
 
 ### hitbox
 
-The hitbox of the car, represented by a `hitbox_object`.
+The hitbox of the car, represented by a [`hitbox_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#hitbox_object).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### offset
 
-The hitbox's offset on the car, represented by a `Vector`.
+The hitbox's offset on the car, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### forward
 
-A normalized `Vector` pointing forwards relative to the cars orientation and location.
+A normalized [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) pointing forwards relative to the cars orientation and location.
 
 Notes: This value isn't meant to be modified by your bot. This is also an alias of `orientation.forward`.
 
 ### left
 
-A normalized `Vector` pointing left relative to the cars orientation and location.
+A normalized [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) pointing left relative to the cars orientation and location.
 
 Notes: This value isn't meant to be modified by your bot. This is also an alias of `orientation.left`.
 
 ### up
 
-A normalized `Vector` pointing up relative to the cars orientation and location.
+A normalized [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) pointing up relative to the cars orientation and location.
 
 Notes: This value isn't meant to be modified by your bot. This is also an alias of `orientation.up`.
 
 ### local(self, value)
 
-Localizes a value according to the car's orientation. Returns a `Vector`. Don't use this unless you know what you're doing - you should look into `local_velocity(self, velocity=None)` and `local_location(self, location)`.
+Localizes a value according to the car's orientation. Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). Don't use this unless you know what you're doing - you should look into `local_velocity(self, velocity=None)` and `local_location(self, location)`.
 
 + `value` - A value rooted in the center of the field to be localized.
 
 ### local_velocity(self, velocity=None)
 
-Localizes a velocity according to the car's orientation. Returns a `Vector`.
+Localizes a velocity according to the car's orientation. Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 + x is the velocity forwards (+) or backwards (-) relative to the car.
 + y is the velocity to the left (-) or right (+) relative to the car.
 + z if the velocity upwards (+) or downwards (-) relative to the car.
 
-+ `velocity` - A velocity `Vector`. If a value isn't passed, it will default to the car's own velocity.
++ `velocity` - A velocity [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). If a value isn't passed, it will default to the car's own velocity.
 
 ### local_location(self, location)
 
-Localizes a location according to the car's orientation. Returns a `Vector`.
+Localizes a location according to the car's orientation. Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 + x is how far the location is forwards (+) or backwards (-) relative to the car.
 + y is how far the location is to the left (-) or right (+) relative to the car.
 + z is how far the location is upwards (+) or downwards (-) relative to the car.
 
-+ `location` - A location `Vector`.
++ `location` - A location [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ## hitbox_object
 
@@ -326,6 +342,32 @@ The height of the hitbox.
 
 Notes: This value isn't meant to be modified by your bot.
 
+## ball_object
+
+### location
+
+The location of the ball, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+Notes: This value isn't meant to be modified by your bot.
+
+### velocity
+
+The velocity of the ball, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+Notes: This value isn't meant to be modified by your bot.
+
+### latest_touched_time
+
+The time that the ball was last touched.
+
+Notes: This value isn't meant to be modified by your bot.
+
+### latest_touched_team
+
+The number of the team that last touched the ball.
+
+Notes: This value isn't meant to be modified by your bot.
+
 ## boost_object
 
 ### index
@@ -336,7 +378,7 @@ Notes: This value isn't meant to be modified by your bot.
 
 ### location
 
-The location of the boost pad, represented by a `Vector`.
+The location of the boost pad, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 Notes: This value isn't meant to be modified by your bot.
 
@@ -356,19 +398,19 @@ Notes: This value isn't meant to be modified by your bot.
 
 ### location
 
-The center of the goal, represented by a `Vector`.
+The center of the goal, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### left_post
 
-The center of the left post, represented by a `Vector`.
+The center of the left post, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 Notes: This value isn't meant to be modified by your bot.
 
 ### right_post
 
-The center of the right post, represented by a `Vector`.
+The center of the right post, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 Notes: This value isn't meant to be modified by your bot.
 
@@ -452,9 +494,9 @@ Notes: This value isn't meant to be modified by your bot.
 
 ### dot(self, vector)
 
-Localizes a vector rooted in the center of the field, and returns a `Vector`.
+Localizes a vector rooted in the center of the field, and returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-+ `vector` - A vector rooted in the center of the field.
++ `vector` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) rooted in the center of the field.
 
 ## Vector
 
@@ -490,7 +532,7 @@ Returns the distance from the vector to `(0, 0, 0)`, aka the vector's Euclidean 
 
 ### normalize(self, return_magnitude=False)
 
-Returns a `Vector` that shares the same direction but has a length of 1.
+Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) that shares the same direction but has a length of 1.
 
 + `return_magnitude` - If `True`, the method will return the normalized vector and the original vector's length. Used for optimization.
 
@@ -498,17 +540,17 @@ Returns a `Vector` that shares the same direction but has a length of 1.
 
 Returns the dot product of the 2 vectors.
 
-+ `value` - A `Vector`.
++ `value` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ### cross(self, value)
 
 Returns the cross product of the 2 vectors.
 
-+ `value` - A `Vector`.
++ `value` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ### flatten(self)
 
-Returns a `Vector` that has had it's z coordinate set to 0.
+Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) that has had it's z coordinate set to 0.
 
 ### copy(self)
 
@@ -518,13 +560,13 @@ Returns a copy of the vector.
 
 Returns the angle (in radians) between the 2 vectors after they've been flattened.
 
-+ `value` - A `Vector`.
++ `value` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ### angle(self, value)
 
 Returns the angle (in radians) between the 2 vectors.
 
-+ `value` - A `Vector`.
++ `value` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ### rotate(self, angle)
 
@@ -536,20 +578,20 @@ Returns the vector, but rotated by `angle` radians.
 
 Returns the Vector's direction between a `start` and `end` Vector such that `start` < Vector < `end` in terms of clockwise rotation. This is only for the x and y coordinates, not the z.
 
-+ `start` - A `Vector`.
-+ `end` - A `Vector`.
++ `start` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `end` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ### dist(self, value)
 
 Returns the distance between the 2 vectors.
 
-+ `value` - A `Vector`.
++ `value` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ### flat_dist(self, value)
 
 Returns the distance between the 2 vectors, after they've been flattened.
 
-+ `value` - A `Vector`.
++ `value` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ### cap(self, low, high)
 

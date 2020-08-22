@@ -2,9 +2,9 @@
 
 ## backsolve(target, car, time, gravity)
 
-Returns a `Vector` describing the acceleration required for a car to reach a target in a specific amount of time.
+Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) describing the acceleration required for a car to reach a target in a specific amount of time.
 
-+ `target` - A `Vector`.
++ `target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `car` - A `car_object`.
 + `time` - The time the car needs to reach the target by.
 + `gravity` - The gravity vector. [See `gravity` under `VirxERLU` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#gravity).
@@ -36,7 +36,7 @@ Alters the agent's controller to accelerate to a given speed using throttle and 
 
 Returns whether or not `point` with a radius of `radius` is in the field or not.
 
-+ `point` - A `Vector`.
++ `point` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `radius` - A number.
 
 ## find_slope(shot_vector, car_to_target)
@@ -49,16 +49,16 @@ Returns the slope of the bot's position relative to the shot vector.
 
 1 = The bot is about 45 degrees offcenter.
 
-+ `shot_vector` - A `Vector`.
-+ `car_to_target` - A `Vector` that is the target's location minus the bot's location.
++ `shot_vector` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `car_to_target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) that is the target's location minus the bot's location.
 
 ## post_correction(ball_location, left_target, right_target)
 
 Returns target locations that are corrected to account for the ball's radius.
 
-+ `ball_location` - A `Vector`.
-+ `left_target` - A `Vector`.
-+ `right_target` - A `Vector`.
++ `ball_location` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `left_target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `right_target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ## quadratic(a, b, c)
 
@@ -75,7 +75,7 @@ Returns whether or not the ball is still where the shot anticipates it to be.
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `shot` - An instance of a shot routine. [See `util/routines.py`](https://github.com/VirxEC/VirxERLU/wiki/Routines).
 + `threshold` - A number in unreal units. The higher it is, the more forgiving the function is. Default 100.
-+ `target` - A `Vector`. If undefined, it will default to `shot.ball_location`.
++ `target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). If undefined, it will default to `shot.ball_location`.
 
 ## side(x)
 
@@ -100,9 +100,21 @@ A Proportional-Derivative control loop used for defaultPD.
 
 Returns the linear interpolation from a to b using t.
 
-+ `a` - A number or a `Vector`.
-+ `b` - A number or a `Vector`.
-+ `t` - A number or a `Vector`.
+For instance, when t == 0, a is returned, and when t is 1, b is returned, and when t is 0.5, the midpoint from a to b it returned.
+
++ `a` - A number or a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `b` - A number or a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `t` - A number or a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+## invlerp(a, b, v)
+
+Returns the inverse linear interpolation from a to b with value v.
+
+For instance, it returns 0 if v is a, and returns 1 if v is b, and returns 0.5 if v is exactly between a and b
+
++ `a` - A number or a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `b` - A number or a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `v` - A number or a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ## send_comm(agent, msg)
 
@@ -129,12 +141,5 @@ Returns if `x` is equals to `y` within the range of `threshold`.
 
 Return whether or not a 2d point is inside a 2d quadrilateral
 
-+ `point` - A `Vector`. The `z` coordinate will be ignored.
-+ `quadrilateral` - A tuple of 4 `Vector`s, in either a clockwise or counter-clockwise order. The `z` coordinate on each will be ignored.
-
-## valid_ceiling_shot(agent, cap_=5)
-
-Returns `None` if it isn't valid, and a `Vector` that is the ball location if it is.
-
-+ `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
-+ `cap_` - The max number of seconds into the future that the method should go. Default 5, max 6.
++ `point` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). The `z` coordinate will be ignored.
++ `quadrilateral` - A tuple of 4 [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector)s, in either a clockwise or counter-clockwise order. The `z` coordinate on each will be ignored.
