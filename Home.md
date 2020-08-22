@@ -25,12 +25,6 @@ class Bot(VirxERLU):
         # NOTE When creating these, it must be a tuple of (left_target, right_target)
         self.foe_goal_shot = (self.foe_goal.left_post, self.foe_goal.right_post)
 
-    def demolished(self):
-        # If the stack isn't clear
-        if not self.is_clear():
-            # Clear the stack
-            self.clear()
-
     def run(self):
         # If the kickoff is done
         if self.kickoff_done:
@@ -90,6 +84,12 @@ class Bot(VirxERLU):
         elif self.is_clear():
             # Push a generic kickoff to the stack
             self.push(routines.generic_kickoff())
+
+    def demolished(self):
+        # If the stack isn't clear
+        if not self.is_clear():
+            # Clear the stack
+            self.clear()
 
     def handle_match_comm(self, msg):
         # This is for handling any incoming match communications
