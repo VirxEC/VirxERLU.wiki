@@ -26,10 +26,10 @@ class Bot(VirxERLU):
         self.foe_goal_shot = (self.foe_goal.left_post, self.foe_goal.right_post)
 
     def run(self):
-        # If the kickoff is done
-        if self.kickoff_done:
-            # If the stack isn't clear
-            if not self.is_clear():
+        # If the stack is clear
+        if self.is_clear():
+            # If the kickoff is done
+            if self.kickoff_done:
                 # If we have more than 36 boost
                 if self.me.boost > 36:
                     # This is were we'll store the shots we find
@@ -80,10 +80,10 @@ class Bot(VirxERLU):
                     # Goto the nearest boost
                     self.push(routines.goto_boost(boosts[0]))
 
-        # If the kickoff isn't done, and the stack is clear
-        elif self.is_clear():
-            # Push a generic kickoff to the stack
-            self.push(routines.generic_kickoff())
+            # If the kickoff isn't done
+            else:
+                # Push a generic kickoff to the stack
+                self.push(routines.generic_kickoff())
 
     def demolished(self):
         # If the stack isn't clear
@@ -93,11 +93,13 @@ class Bot(VirxERLU):
 
     def handle_match_comm(self, msg):
         # This is for handling any incoming match communications
-        if msg['team'] is self.team:
+        # All match comms are Python objects
+        if msg.get('team') is self.team:
             self.print(msg)
 
     def handle_quick_chat(self, index, team, quick_chat):
         # This is for handling any incoming quick chats
+        # See https://github.com/RLBot/RLBot/blob/master/src/main/flatbuffers/rlbot.fbs#L376 for a list of all quick chats
         if self.team is team:
             self.print(quick_chat)
 
