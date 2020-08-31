@@ -68,13 +68,12 @@ Returns the 2 roots of a quadratic.
 + `b` - A number.
 + `c` - A number.
 
-## shot_valid(agent, shot, threshold=100, target=None)
+## shot_valid(agent, shot, target=None)
 
 Returns whether or not the ball is still where the shot anticipates it to be.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `shot` - An instance of a shot routine. [See `util/routines.py`](https://github.com/VirxEC/VirxERLU/wiki/Routines).
-+ `threshold` - A number in unreal units. The higher it is, the more forgiving the function is. Default 100.
 + `target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). If undefined, it will default to `shot.ball_location`.
 
 ## side(x)

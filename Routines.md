@@ -11,6 +11,12 @@ Uses a lot of boost. Depending on the situation, it can hit the ball very hard. 
 + `ball_intercept` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `intercept_time` - A number.
 
+### update(self, shot)
+
+This updates the current shot with new target location information.
+
+`shot` - An instance of `Aerial`
+
 ## double_jump(self, ball_location, intercept_time, shot_vector, best_shot_value)
 
 Uses both the initial jump and the dodge to gain height, then hits the ball.
@@ -24,6 +30,12 @@ Uses a modest amount of boost, but boost isn't required. When available, it will
 + `shot_vector` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). This describes the direction that the bot should hit the ball in in order for it to go towards the target.
 + `best_shot_value` - A number. The offset from the center of the ball that the bot can still hit the ball from. [See `best_shot_value` under `VirxERLU` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#best_shot_value).
 
+### update(self, shot)
+
+This updates the current shot with new target location information.
+
+`shot` - An instance of `double_jump`
+
 ## jump_shot(self, ball_location, intercept_time, shot_vector, best_shot_value)
 
 Uses the initial jump to gain height (if needed) then uses it's dodge to hit the ball with power in a certain direction.
@@ -36,6 +48,12 @@ Uses a modest amount of boost, but boost isn't required. When available, it will
 + `intercept_time` - A number.
 + `shot_vector` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). This describes the direction that the bot should hit the ball in in order for it to go towards the target.
 + `best_shot_value` - A number. The offset from the center of the ball that the bot can still hit the ball from. [See `best_shot_value` under `VirxERLU` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#best_shot_value).
+
+### update(self, shot)
+
+This updates the current shot with new target location information.
+
+`shot` - An instance of `jump_shot`
 
 ## short_shot(self, target)
 

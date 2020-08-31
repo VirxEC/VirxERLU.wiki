@@ -31,59 +31,68 @@ class Bot(VirxERLU):
             # If the kickoff is done
             if self.kickoff_done:
                 # If we have more than 36 boost
-                if self.me.boost > 36:
-                    # This is were we'll store the shots we find
-                    shots = []
+                if self.me.boost >= 36:
+                    shot = None
+                    # If the ball is on the enemy's side of the field, or slightly on our side
+                    if self.ball.location.y * utils.side(self.team) < 640:
+                        # Find a shot on target - disable double_jump and jump_shot if we're airborne
+                        shot = tools.find_shot(self, self.foe_goal_shot, can_double_jump=not self.me.airborne, can_jump=not self.me.airborne)
 
-                    # Find a jump shot that will put the ball between the posts
-                    jump_shot = tools.find_jump_shot(self, self.foe_goal_shot)
-
-                    # If we found a shot
-                    if jump_shot is not None:
-                        # Put the shot in the shots list
-                        shots.append(jump_shot)
-
-                    # Find a double jump shot that will put the ball between the posts
-                    double_jump_shot = tools.find_double_jump(self, self.foe_goal_shot)
+                    # If we're behind the ball and we couldn't find a shot on target
+                    if shot is None and self.ball.location.y * utils.side(self.team) < self.me.location.y * utils.side(self.team):
+                        # Find any shot - disable double_jump and jump_shot if we're airborne
+                        shot = tools.find_any_shot(self, can_double_jump=not self.me.airborne, can_jump=not self.me.airborne)
 
                     # If we found a shot
-                    if double_jump_shot is not None:
-                        # Put the shot in the shots list
-                        shots.append(double_jump_shot)
-
-                    # Find a aerial shot that will put the ball between the posts
-                    aerial_shot = tools.find_aerial(self, self.foe_goal_shot)
-
-                    # If we found a shot
-                    if aerial_shot is not None:
-                        # Put the shot in the shots list
-                        shots.append(aerial_shot)
-
-                    # If we found any shot
-                    if len(shots) > 0:
-                        # If we found more than 1 shot
-                        if len(shots) > 1:
-                            # Sort the list by it's intercept time
-                            shots.sort(key=lambda shot: shot.intercept_time)
-
-                        # Push the quickest shot to the stack
-                        self.push(shots[0])
-                    # If we didn't find a shot
-                    else:
+                    if shot is not None:
+                        # Shoot
+                        self.push(shot)
+                    # If ball is in our half
+                    elif self.ball.location.y * utils.side(self.team) > 640:
                         # Retreat back to the net
                         self.push(routines.retreat())
+                    # If the ball isn't in our half
+                    else:
+                        # Shadow
+                        self.push(routines.shadow())
+                # If we have less than 36 boost
                 else:
                     # Get a list of all of the large, active boosts
-                    boosts = [boost for boost in self.boosts if boost.active and boost.large]
-                    # Sort the boosts by how close they are to the bot
-                    boosts.sort(key=lambda boost: boost.location.dist(self.me.location))
+                    boosts = (boost for boost in self.boosts if boost.active and boost.large)
+                    # Get the closest
+                    closest_boost = min(boosts, key=lambda boost: boost.location.dist(self.me.location))
                     # Goto the nearest boost
-                    self.push(routines.goto_boost(boosts[0]))
+                    self.push(routines.goto_boost(closest_boost))
 
             # If the kickoff isn't done
             else:
                 # Push a generic kickoff to the stack
                 self.push(routines.generic_kickoff())
+        # If we're shooting (and we want to run this at 30tps)
+        elif self.shooting and self.odd_tick == 0:
+            shot = None
+            # If the ball is on the enemy's side of the field, or slightly on our side
+            if self.ball.location.y * utils.side(self.team) < 640:
+                # Find a shot on target that's faster than our current shot - disable double_jump and jump_shot if we're airborne
+                shot = tools.find_shot(self, self.foe_goal_shot, can_double_jump=not self.me.airborne, can_jump=not self.me.airborne)
+
+            # If we found a shot
+            if shot is not None:
+                # Get the current shot's name (ex jump_shot, double_jump or Aerial)
+                current_shot_name = self.stack[0].__class__.__name__
+                # Get the new shot's name
+                new_shot_name = shot.__class__.__name__
+
+                # If the shots are the same type
+                if new_shot_name is current_shot_name:
+                    # Update the existing shot with the new information
+                    self.stack[0].update(shot, self.best_shot_value)
+                # If the shots are of different types
+                else:
+                    # Clear the stack
+                    self.clear()
+                    # Shoot
+                    self.push(shot)
 
     def demolished(self):
         # If the stack isn't clear

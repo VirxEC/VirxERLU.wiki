@@ -416,6 +416,12 @@ Notes: This value isn't meant to be modified by your bot.
 
 ## game_object
 
+## gravity
+
+The current gravity, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+Notes: This value isn't meant to be modified by your bot.
+
 ### time
 
 The seconds elapsed since the game started.
@@ -574,9 +580,16 @@ Returns the vector, but rotated by `angle` radians.
 
 + `angle` - Number of radians to rotate the vector by.
 
-### clamp(self, start, end)
+### clamp2D(self, start, end)
 
 Returns the Vector's direction between a `start` and `end` Vector such that `start` < Vector < `end` in terms of clockwise rotation. This is only for the x and y coordinates, not the z.
+
++ `start` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `end` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+### clamp(self, start, end)
+
+Returns the Vector's direction between a `start` and `end` Vector such that `start` < Vector < `end` in terms of clockwise rotation.
 
 + `start` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `end` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
