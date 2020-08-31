@@ -48,7 +48,7 @@ class Bot(VirxERLU):
                         # Shoot
                         self.push(shot)
                     # If ball is in our half
-                    elif self.ball.location.y * utils.side(self.team) > 640:
+                    elif self.ball.location.y * utils.side(self.team) < 640:
                         # Retreat back to the net
                         self.push(routines.retreat())
                     # If the ball isn't in our half
@@ -63,7 +63,6 @@ class Bot(VirxERLU):
                     closest_boost = min(boosts, key=lambda boost: boost.location.dist(self.me.location))
                     # Goto the nearest boost
                     self.push(routines.goto_boost(closest_boost))
-
             # If the kickoff isn't done
             else:
                 # Push a generic kickoff to the stack
