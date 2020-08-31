@@ -17,13 +17,14 @@ Returns `x` but capped between `low` and `high`.
 + `low` - A number.
 + `high` - A number.
 
-## defaultPD(agent, local_target, upside_down=False)
+## defaultPD(agent, local_target, upside_down=False, up=None)
 
 Alters the agent's controller to face a given target. Works for backwards and forwards driving.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `local_target` - The local location of the target to face. [See `local_location` under `car_object` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#local_locationself-location).
 + `upside_down` - If `True`, then this will have the top of the car face the ground. Only works when airborne.
++ `up` - Which direction to face via rolling. Only works when airborne. Defaults to actually facing upwards.
 
 ## defaultThrottle(agent, target_speed)
 

@@ -104,9 +104,13 @@ Uses `goto`'s pathfinding, but has a few extra triggers related to boost pads.
 
 Drives at the ball with a full throttle while boosting. Flips into it when it gets close.
 
-## wave_dash(self)
+## wave_dash(self, target=None)
 
-Does a wave dash forwards.
+Does a wave dash towards direction of target. If a target isn't specified, it will default to a forwards wave dash.
+
+Diagonal wave dashes aren't supported.
+
+`target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) in local coordinates to wave dash towards. [See `local_location` under `car_object` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#local_locationself-location).
 
 ## flip(self, vector, cancel=False)
 
