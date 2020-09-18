@@ -1,6 +1,6 @@
 # util/routines.py
 
-## Aerial(self, ball_intercept, intercept_time)
+## Aerial(self, intercept_time, shot_vector)
 
 Double jumps then boosts up into the air on a flight path towards `ball_intercept` at `intercept_time`.
 
@@ -17,7 +17,7 @@ This updates the current shot with new target location information.
 
 `shot` - An instance of `Aerial`
 
-## double_jump(self, ball_location, intercept_time, shot_vector, best_shot_value)
+## double_jump(self, intercept_time, shot_vector)
 
 Uses both the initial jump and the dodge to gain height, then hits the ball.
 
@@ -36,7 +36,7 @@ This updates the current shot with new target location information.
 
 `shot` - An instance of `double_jump`
 
-## jump_shot(self, ball_location, intercept_time, shot_vector, best_shot_value)
+## jump_shot(self, intercept_time, shot_vector)
 
 Uses the initial jump to gain height (if needed) then uses it's dodge to hit the ball with power in a certain direction.
 
@@ -127,6 +127,10 @@ You only need to define `target` or set `ball` to `True`.
 
 + `target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `ball` - A boolean.
+
+## boost_down
+
+Faces down (but slightly towards the ball) and boosts.
 
 ## ball_recovery(self)
 
