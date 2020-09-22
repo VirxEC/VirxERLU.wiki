@@ -75,6 +75,11 @@ class Bot(VirxERLU):
                 # Find a shot on target that's faster than our current shot - disable double_jump and jump_shot if we're airborne
                 shot = tools.find_shot(self, self.foe_goal_shot, can_double_jump=not self.me.airborne, can_jump=not self.me.airborne)
 
+            # If we're behind the ball and we couldn't find a shot on target
+            if shot is None and self.ball.location.y * utils.side(self.team) < self.me.location.y * utils.side(self.team):
+                # Find any shot - disable double_jump and jump_shot if we're airborne
+                shot = tools.find_any_shot(self, can_double_jump=not self.me.airborne, can_jump=not self.me.airborne)
+
             # If we found a shot
             if shot is not None:
                 # Get the current shot's name (ex jump_shot, double_jump or Aerial)
