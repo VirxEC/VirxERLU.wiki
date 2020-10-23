@@ -2,6 +2,8 @@
 
 ## Bot(VirxERLU)
 
++ `VirxERLU` - The `Bot` class extends the [`VirxERLU`](https://github.com/VirxEC/VirxERLU/wiki/Agent#virxerlubaseagent) class.
+
 ### init(self)
 
 This is run once before the game starts.

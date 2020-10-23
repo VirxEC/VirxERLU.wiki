@@ -1,15 +1,16 @@
 # util/routines.py
 
-## Aerial(self, intercept_time, shot_vector)
+## Aerial(self, intercept_time, targets=None, fast_aerial=True)
 
-Double jumps then boosts up into the air on a flight path towards `ball_intercept` at `intercept_time`.
+Double jumps then boosts up into the air on a flight path towards `intercept_time` and hits it towards the target. If no target is defined, then the bot will just hit the ball.
 
 Can hit the ball above 300uus.
 
 Uses a lot of boost. Depending on the situation, it can hit the ball very hard. Fairly accurate, but it might hit the ball a little higher than expected.
 
-+ `ball_intercept` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `intercept_time` - A number.
++ `targets` - A tuple of [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector)s that are the left-most target and the right-most target. If no target is given, then it will hit the ball straight.
++ `fast_aerial` - A boolean. When `True`, a double jump will be performed to takeoff. When `False`, the dodge is saved for when the bot nears the ball.
 
 ### update(self, shot)
 
@@ -17,18 +18,16 @@ This updates the current shot with new target location information.
 
 `shot` - An instance of `Aerial`
 
-## double_jump(self, intercept_time, shot_vector)
+## double_jump(self, intercept_time, targets=None)
 
-Uses both the initial jump and the dodge to gain height, then hits the ball.
+Uses both the initial jump and the dodge to gain height, then hits the ball at `intercept_time` towards the target. If no target is defined, then the bot will just hit the ball.
 
 Can hit the ball when it's between 250uus and 551uus.
 
 Uses a modest amount of boost, but boost isn't required. When available, it will use it to get to the ball faster and hit it harder. Can't hit the ball very hard. Isn't very accurate.
 
-+ `ball_location` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `intercept_time` - A number.
-+ `shot_vector` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). This describes the direction that the bot should hit the ball in in order for it to go towards the target.
-+ `best_shot_value` - A number. The offset from the center of the ball that the bot can still hit the ball from. [See `best_shot_value` under `VirxERLU` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#best_shot_value).
++ `targets` - A tuple of [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector)s that are the left-most target and the right-most target. If no target is given, then it will hit the ball straight.
 
 ### update(self, shot)
 
@@ -36,18 +35,27 @@ This updates the current shot with new target location information.
 
 `shot` - An instance of `double_jump`
 
-## jump_shot(self, intercept_time, shot_vector)
+## jump_shot(self, intercept_time, targets=None)
 
-Uses the initial jump to gain height (if needed) then uses it's dodge to hit the ball with power in a certain direction.
+Uses the initial jump to gain height (if needed) then uses it's dodge to hit the ball with power in a certain direction at `intercept_time` towards `targets`. If no target is defined, then the bot will just hit the ball.
 
 Can hit the ball from the ground up to 300uus, and can hit the ball while driving backwards.
 
 Uses a modest amount of boost, but boost isn't required. When available, it will use it to get to the ball faster. Will hit the ball very hard, if given the opportunity. Extremely accurate, when given enough time.
 
-+ `ball_location` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `intercept_time` - A number.
-+ `shot_vector` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). This describes the direction that the bot should hit the ball in in order for it to go towards the target.
-+ `best_shot_value` - A number. The offset from the center of the ball that the bot can still hit the ball from. [See `best_shot_value` under `VirxERLU` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#best_shot_value).
++ `targets` - A tuple of [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector)s that are the left-most target and the right-most target. If no target is given, then it will hit the ball straight.
+
+### update(self, shot)
+
+This updates the current shot with new target location information.
+
+## ground_shot(self, intercept_time, targets=None)
+
+Drives at the ball and hits it. It doesn't get any simpler! This routine is much more reliable than [`short_shot`](https://github.com/VirxEC/VirxERLU/wiki/Routines#short_shotself-target).
+
++ `intercept_time` - A number.
++ `targets` - A tuple of [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector)s that are the left-most target and the right-most target. If no target is given, then it will hit the ball straight.
 
 ### update(self, shot)
 
@@ -63,18 +71,11 @@ It can only hit the ball when it's very close to the ground.
 
 Uses a modest amount of boost, but boost isn't required. When available, it will use it to get to the ball faster. Will hit the ball semi-hard if it's lucky. If it's on the right side of the ball, it's kind of accurate.
 
-+ `target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) that this routine will try to put the ball between.
++ `target` - A tuple of [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector)s that are the left-most target and the right-most target.
 
 ## atba(self, exit_distance=500, exit_flip=True)
 
-Uses flips, boost and throttle to driving at the ball and hit it.
-
-It can only hit the ball when it's very close to the ground.
-
-Uses a modest amount of boost, but boost isn't required. When available, it will use it to get to the ball faster. Will hit the ball semi-hard if it's lucky. Doesn't consider where it's hitting the ball.
-
-+ `exit_distance` - Distance from the ball that the bot will exit the routine at. Default is 500.
-+ `exit_flip` - If `True`, then when the bot exits the routine it will flip at the ball. Default is `True`.
+Removed. Use [`short_shot`](https://github.com/VirxEC/VirxERLU/wiki/Routines#short_shotself-target) instead.
 
 ## goto(self, target, vector=None, brake=False)
 
@@ -102,7 +103,7 @@ Uses `goto`'s pathfinding, but has a few extra triggers related to boost pads.
 
 ## generic_kickoff(self)
 
-Drives at the ball with a full throttle while boosting. Flips into it when it gets close.
+Drives at the ball with a full throttle while boosting. Flips into it when it gets close. Pops after 3 seconds.
 
 ## wave_dash(self, target=None)
 
@@ -144,4 +145,4 @@ Orients the bot for a clean landing on the ground or the ceiling, and facing `ta
 
 ## brake()
 
-Applies the brakes to slow down the car.
+Applies a throttle in the opposite direction of the car's forward velocity.

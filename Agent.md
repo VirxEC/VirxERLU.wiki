@@ -342,6 +342,10 @@ The height of the hitbox.
 
 Notes: This value isn't meant to be modified by your bot.
 
+### tuple(self)
+
+Returns a tuple of `(x, y, z)`.
+
 ## ball_object
 
 ### location
@@ -612,3 +616,9 @@ Returns the vector, but all the values in the Vector have been capped between `l
 
 + `low` - A number.
 + `high` - A number.
+
+### midpoint(self, value)
+
+Returns the midpoint of the 2 vectors.
+
++ `value` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
