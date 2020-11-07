@@ -307,7 +307,7 @@ Localizes a value according to the car's orientation. Returns a [`Vector`](https
 Localizes a velocity according to the car's orientation. Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 + x is the velocity forwards (+) or backwards (-) relative to the car.
-+ y is the velocity to the left (-) or right (+) relative to the car.
++ y is the velocity to the left (+) or right (-) relative to the car.
 + z if the velocity upwards (+) or downwards (-) relative to the car.
 
 + `velocity` - A velocity [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). If a value isn't passed, it will default to the car's own velocity.
@@ -317,7 +317,7 @@ Localizes a velocity according to the car's orientation. Returns a [`Vector`](ht
 Localizes a location according to the car's orientation. Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 + x is how far the location is forwards (+) or backwards (-) relative to the car.
-+ y is how far the location is to the left (-) or right (+) relative to the car.
++ y is how far the location is to the left (+) or right (-) relative to the car.
 + z is how far the location is upwards (+) or downwards (-) relative to the car.
 
 + `location` - A location [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
@@ -452,7 +452,7 @@ Notes: This value isn't meant to be modified by your bot.
 
 ### kickoff
 
-Whether or not the game is in it's 3 second kickoff pause.
+Whether or not the game is in its 3-second kickoff pause.
 
 Notes: This value isn't meant to be modified by your bot.
 
@@ -510,7 +510,7 @@ Localizes a vector rooted in the center of the field, and returns a [`Vector`](h
 
 ## Vector
 
-Vector supports 1D, 2D and 3D Vectors, as well as calculations between them
+Vector supports 1D, 2D, and 3D Vectors, as well as calculations between them
 
 ### x
 
