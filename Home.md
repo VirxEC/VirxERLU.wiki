@@ -1,5 +1,7 @@
 # Welcome to the VirxERLU Wiki
 
+Questions? Ask me them on my Discord! https://discord.gg/5ARzYRD2Na
+
 ## Documentation
 
 + [main.py](https://github.com/VirxEC/VirxERLU/wiki/Main)
