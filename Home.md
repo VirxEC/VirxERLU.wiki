@@ -1,6 +1,6 @@
 # Welcome to the VirxERLU Wiki
 
-Questions? Ask me them on my Discord! https://discord.gg/5ARzYRD2Na
+Questions? I might have an answer! Ask me on my Discord -> https://discord.gg/5ARzYRD2Na
 
 ## Documentation
 
