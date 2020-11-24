@@ -89,11 +89,23 @@ Goes towards the stationary `target`, and tries to face `vector`. Brakes to slow
 
 Brings the bot back to it's goal. If there's more than 1 bot on it's team, it will compensate.
 
+### is_viable(self, agent)
+
+Returns whether or not the routine will pop as soon as it's put in the stack.
+
++ `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
+
 ## shadow(self)
 
 If used in the offensive zone, it puts the bot in the ideal position to put the ball into the goal.
 
 If used in the defensive zone, it puts the bot in the ideal position to prevent the ball from going into the goal.
+
+### is_viable(self, agent)
+
+Returns whether or not the routine will pop as soon as it's put in the stack.
+
++ `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 
 ## goto_boost(self, boost)
 

@@ -7,85 +7,85 @@
 Default: `False`
 Use: When `True`, it disables debugging. Set to `True` when you aren't going to be debugging your bot.
 
-Notes: You MUST set this value by hand before you launch you bot.
+Note: You MUST set this value by hand before you launch you bot.
 
 ### gravity
 
 The current gravity represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector), based on the current mutator settings.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### boost_accel
 
 The current boost acceleration represented by a number, based on the current mutator settings.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### friends
 
 A list of the bot's teammates. Each bot is represented by a [`car_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#car_object).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### foes
 
 A list of the bot's foes. Each bot is represented by a [`car_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#car_object).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### me
 
 This is the bot represented by a [`car_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#car_object).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### ball_to_goal
 
 The distance from the ball to the bot's goal.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### ball
 
 This is the ball, as represented by a [`ball_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#ball_object).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### game
 
 This is miscellaneous game information, as represented by a [`game_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#game_object).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### boosts
 
 A list of the field's boost pads. Each boost pad is represented by a [`boost_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#boost_object).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### friend_goal
 
 Your bot's goal, as represented by a [`goal_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#goal_object).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### foe_goal
 
 The enemy team's goal, as represented by a [`goal_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#goal_object).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### stack
 
 This is a list of routines that the bot is to run. The last routine in this list is ran (it's a "first in, last out" system).
 
-Notes: Use `push(self, routine)` and `pop(self)` to modify this value.
+Note: Use `push(self, routine)` and `pop(self)` to modify this value.
 
 ### time
 
 The amount of time the game has been running for.
 
-Notes: This value isn't meant to be modified by your bot. It's a shortcut for `game.time`.  
+Note: This value isn't meant to be modified by your bot. It's a shortcut for `game.time`.  
 
 ### controller
 
@@ -105,13 +105,13 @@ elif not self.is_clear():
 # Don't change anything
 ```
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### shooting
 
 Whether or not the bot is shooting the ball.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### odd_tick
 
@@ -129,13 +129,13 @@ if self.odd_tick % 2 == 0:
     pass
 ```
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### best_shot_value
 
 The offset from the center of the ball that the bot can still hit the ball from.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### future_ball_location_slice
 
@@ -145,7 +145,7 @@ Instead of going to where the ball *is*, the bot will try to be smart and go to 
 
 This is the ball prediction struct. There's 60 slices per second, and the struct goes 6 seconds into the future.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### push(self, routine)
 
@@ -171,6 +171,13 @@ Draws a line with multiple points as defined by `vectors`, with a color as defin
 
 + `vectors` - A list or tuple of [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector)s that represents each of the points in the line.
 + `color` - A list, tuple, or pre-made color (see [this wiki page](https://github.com/RLBot/RLBot/wiki/Rendering#renderercreate_color-and-other-colors)) - if you don't define a color, it will default to grey.
+
+### sphere(self, location, radius)
+
+Draws 7 lines that vaguely resemble a sphere at `location` with a length of `radius`.
+
++ `location` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) that represents the location of the middle of the sphere.
++ `radius` - A number.
 
 ### print(self, item)
 
@@ -204,97 +211,97 @@ Returns if the stack is empty or not.
 
 The car's location, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### orientation
 
 The car's orientation, represented by a [`Matrix3`](https://github.com/VirxEC/VirxERLU/wiki/Agent#matrix3).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### velocity
 
 The car's velocity, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### angular_velocity
 
 The car's angular velocity, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### demolished
 
 Whether or not the car is demolished.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### airborne
 
 Whether or not the car is airborne.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### supersonic
 
 Whether or not the car is supersonic.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### jumped
 
 Whether or not the car has jumped.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### doublejumped
 
 Whether or not car has double jumped.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### boost
 
 The amount of boost the car has, from 0 to 100.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### index
 
 The index of the car.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### hitbox
 
 The hitbox of the car, represented by a [`hitbox_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#hitbox_object).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### offset
 
 The hitbox's offset on the car, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### forward
 
 A normalized [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) pointing forwards relative to the cars orientation and location.
 
-Notes: This value isn't meant to be modified by your bot. This is also an alias of `orientation.forward`.
+Note: This value isn't meant to be modified by your bot. This is also an alias of `orientation.forward`.
 
 ### left
 
 A normalized [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) pointing left relative to the cars orientation and location.
 
-Notes: This value isn't meant to be modified by your bot. This is also an alias of `orientation.left`.
+Note: This value isn't meant to be modified by your bot. This is also an alias of `orientation.left`.
 
 ### up
 
 A normalized [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) pointing up relative to the cars orientation and location.
 
-Notes: This value isn't meant to be modified by your bot. This is also an alias of `orientation.up`.
+Note: This value isn't meant to be modified by your bot. This is also an alias of `orientation.up`.
 
 ### local(self, value)
 
@@ -322,29 +329,38 @@ Localizes a location according to the car's orientation. Returns a [`Vector`](ht
 
 + `location` - A location [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
+### get_raw(self, agent, force_on_ground=False)
+
+Returns all of the data in [`car_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#car_object) but with only lists, tuples, ints, and floats
+
++ `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
++ `force_on_ground` - Forces airborne to be 0 in the data. Default `False`.
+
 ## hitbox_object
 
 ### length
 
 The length of the hitbox.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### width
 
 The width of the hitbox.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### height
 
 The height of the hitbox.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
-### tuple(self)
+### offset
 
-Returns a tuple of `(x, y, z)`.
+The hitbox offset.
+
+Note: This value isn't meant to be modified by your bot.
 
 ## ball_object
 
@@ -352,25 +368,31 @@ Returns a tuple of `(x, y, z)`.
 
 The location of the ball, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### velocity
 
 The velocity of the ball, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### latest_touched_time
 
 The time that the ball was last touched.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### latest_touched_team
 
 The number of the team that last touched the ball.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
+
+### get_raw(self)
+
+Returns all of the data in [`ball_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#ball_object) but with only lists, tuples, ints, and floats
+
++ `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 
 ## boost_object
 
@@ -378,25 +400,25 @@ Notes: This value isn't meant to be modified by your bot.
 
 The index of the boost pad.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### location
 
 The location of the boost pad, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### active
 
 Whether or not the boost pad is active, and a bot can pick it up.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### large
 
 Whether or not the boost pad is large.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ## goal_object
 
@@ -404,19 +426,19 @@ Notes: This value isn't meant to be modified by your bot.
 
 The center of the goal, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### left_post
 
 The center of the left post, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### right_post
 
 The center of the right post, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ## game_object
 
@@ -424,55 +446,55 @@ Notes: This value isn't meant to be modified by your bot.
 
 The current gravity, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### time
 
 The seconds elapsed since the game started.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### time_remaining
 
 The second remaining in the game.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### overtime
 
 Whether or not the game is in overtime.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### round_active
 
 Whether or not the game is active.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### kickoff
 
 Whether or not the game is in its 3-second kickoff pause.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### match_ended
 
 Whether or not the match has ended.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### friend_score
 
 The bot's team score.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### foe_score
 
 The bot's enemy score.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ## Matrix3
 
@@ -480,27 +502,27 @@ The Matrix3's sole purpose is to convert roll, pitch, and yaw data from the game
 
 ### data
 
-A tuple of the `(forward, left, up)` determined by the input data.
+A list of the `[forward, left, up]` determined by the input data.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### forward
 
 Equivalent to `data[0]`.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### left
 
 Equivalent to `data[1]`.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### up
 
 Equivalent to `data[2]`.
 
-Notes: This value isn't meant to be modified by your bot.
+Note: This value isn't meant to be modified by your bot.
 
 ### dot(self, vector)
 
@@ -508,9 +530,15 @@ Localizes a vector rooted in the center of the field, and returns a [`Vector`](h
 
 + `vector` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) rooted in the center of the field.
 
+### det(self)
+
+Returns the detriment of the matrix.
+
 ## Vector
 
-Vector supports 1D, 2D, and 3D Vectors, as well as calculations between them
+Vector supports 1D, 2D and 3D Vectors, as well as calculations between them.
+Arithmetic with 1D and 2D lists/tuples aren't supported - just set the remaining values to 0 manually.
+With this new setup, Vector is much faster because it's just a wrapper for numpy.
 
 ### x
 
@@ -526,15 +554,15 @@ The Z coordinate. Defaults to 0.
 
 ### int(self)
 
-Returns the vector but all the coordinates are integers.
+REMOVED. Use `round(Vector())` instead.
 
 ### tuple(self)
 
-Returns a tuple of `(x, y, z)`.
+REMOVED. Use `tuple(Vector())` instead.
 
 ### list(self)
 
-Returns a list of `[x, y, z]`.
+REMOVED. Use `list(Vector())` instead.
 
 ### magnitude(self)
 
@@ -622,3 +650,9 @@ Returns the vector, but all the values in the Vector have been capped between `l
 Returns the midpoint of the 2 vectors.
 
 + `value` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+## scale(self, value)
+
+Scales `self` to a magnitude of `value`.
+
++ `value` - A number.

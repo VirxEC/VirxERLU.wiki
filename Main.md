@@ -6,29 +6,29 @@
 
 ### init(self)
 
-This is run once before the game starts.
+This is ran once before the game starts.
 
 For example, if you want to initialize any shots and put them in a variable, put that here.
 
 ### demolished(self)
 
-This is run when the bot isn't on the field because it was demolished.
+This is ran every tick when the bot isn't on the field because it was demolished.
 
 By default, it just clears the stack then does nothing.
 
 ### run(self)
 
-This is run during normal gameplay.
+This is ran every tick during normal gameplay.
 
 ### handle_match_comm(self, msg)
 
-This is run when the bots receives a match communication.
+This is ran when the bots receives a match communication.
 
 + `msg` - A Python object that is the received match comm.
 
 ### handle_quick_chat(self, index, team, quick_chat)
 
-This is run when the bot receives a quick chat.
+This is ran when the bot receives a quick chat.
 
 + `index` - The index of the bot that sent the quick chat
 + `team` - The team (0 for blue, 1 for red) of the bot that sent the quick chat

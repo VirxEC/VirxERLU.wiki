@@ -1,14 +1,5 @@
 # util/utils.py
 
-## backsolve(target, car, time, gravity)
-
-Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) describing the acceleration required for a car to reach a target in a specific amount of time.
-
-+ `target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
-+ `car` - A `car_object`.
-+ `time` - The time the car needs to reach the target by.
-+ `gravity` - The gravity vector. [See `gravity` under `VirxERLU` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#gravity).
-
 ## cap(x, low, high)
 
 Returns `x` but capped between `low` and `high`.
@@ -16,6 +7,27 @@ Returns `x` but capped between `low` and `high`.
 + `x` - A number.
 + `low` - A number.
 + `high` - A number.
+
+## def cap_in_field(agent, target)
+
+Caps `target` so the bot won't drive through walls when going to it.
+
++ `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
++ `target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+## defaultDrive(agent, target_speed, local_target)
+
+Using the given parameters, this method makes the bot drive towards `local_target` with a speed of `target_speed`.
+
+This util understands going backwards (negative target speed) as well as how to use handbrake.
+
+This is the recommended util for driving to a target.
+
+Returns the target angles and the car's forward velocity.
+
++ `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
++ `local_target` - The local location of the target to face. [See `local_location` under `car_object` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#local_locationself-location).
++ `target_speed` - A number between -1410 and 2300.
 
 ## defaultPD(agent, local_target, upside_down=False, up=None)
 
@@ -31,7 +43,27 @@ Alters the agent's controller to face a given target. Works for backwards and fo
 Alters the agent's controller to accelerate to a given speed using throttle and boost.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
-+ `target_speed` - A value between -1400 and 2300.
++ `target_speed` - A number between -1410 and 2300.
+
+## is_inside_turn_radius(turn_rad, local_target, steer_direction)
+
+Returns whether or not the car needs to use handbrake to reach `local_target`.
+
+`turn_rad` - The turning radius of the car. [See `turn_radius` in `util/util.py`](https://github.com/VirxEC/VirxERLU/wiki/Util#turn_radiusv)
++ `local_target` - The local location of the target to face. [See `local_location` under `car_object` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#local_locationself-location).
+`steer_direction` - Either -1 or 1 that represents the direction that the car wants to turn in. -1 for left, 1 for right.
+
+## turn_radius(v)
+
+Returns the turning radius of the car.
+
+`v` - A number that represent the forward velocity of the car.
+
+## curvature(v)
+
+Returns the curvature of the turning radius of the car.
+
+`v` - A number that represent the forward velocity of the car.
 
 ## in_field(point, radius)
 
@@ -52,14 +84,6 @@ Returns the slope of the bot's position relative to the shot vector.
 
 + `shot_vector` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `car_to_target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) that is the target's location minus the bot's location.
-
-## post_correction(ball_location, left_target, right_target)
-
-Returns target locations that are corrected to account for the ball's radius.
-
-+ `ball_location` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
-+ `left_target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
-+ `right_target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 ## quadratic(a, b, c)
 
@@ -143,3 +167,16 @@ Return whether or not a 2d point is inside a 2d quadrilateral
 
 + `point` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). The `z` coordinate will be ignored.
 + `quadrilateral` - A tuple of 4 [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector)s, in either a clockwise or counter-clockwise order. The `z` coordinate on each will be ignored.
+
+## perimeter_of_ellipse(a, b)
+
+Returns the approximate perimeter of an ellipse.
+
+`a` - A number representing 1 of the 2 radii of the ellipse.
+`b` - A number representing the other radius of the ellipse.
+
+## dodge_impluse(agent)
+
+Returns the maximum speed gain from a flip or wave dash.
+
++ `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
