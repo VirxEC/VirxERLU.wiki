@@ -21,6 +21,18 @@ The current boost acceleration represented by a number, based on the current mut
 
 Note: This value isn't meant to be modified by your bot.
 
+### boost_amount
+
+One of 5 strings: "default", "unlimited", "slow recharge", "fast recharge", or "no boost" - based on the current mutator settings.
+
+Note: This value isn't meant to be modified by your bot.
+
+## game_mode
+
+One of 6 strings: "Soccer", "Hoops", "Dropshot", "Hockey", "Rumble", or "Heatseeker" - based on the current mutator settings.
+
+Note: This value isn't meant to be modified by your bot.
+
 ### friends
 
 A list of the bot's teammates. Each bot is represented by a [`car_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#car_object).
