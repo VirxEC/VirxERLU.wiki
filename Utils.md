@@ -8,7 +8,7 @@ Returns `x` but capped between `low` and `high`.
 + `low` - A number.
 + `high` - A number.
 
-## def cap_in_field(agent, target)
+## cap_in_field(agent, target)
 
 Caps `target` so the bot won't drive through walls when going to it.
 
@@ -45,25 +45,31 @@ Alters the agent's controller to accelerate to a given speed using throttle and 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `target_speed` - A number between -1410 and 2300.
 
+## throttle_acceleration(car_velocity_x)
+
+Returns the acceleration that the throttle can give when set to 1 when the car is traveling at `car_velocity_x` speed.
+
++ `car_velocity_x` - A number that represent the forward velocity of the car.
+
 ## is_inside_turn_radius(turn_rad, local_target, steer_direction)
 
 Returns whether or not the car needs to use handbrake to reach `local_target`.
 
-`turn_rad` - The turning radius of the car. [See `turn_radius` in `util/util.py`](https://github.com/VirxEC/VirxERLU/wiki/Util#turn_radiusv)
++ `turn_rad` - The turning radius of the car. [See `turn_radius` in `util/util.py`](https://github.com/VirxEC/VirxERLU/wiki/Util#turn_radiusv)
 + `local_target` - The local location of the target to face. [See `local_location` under `car_object` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#local_locationself-location).
-`steer_direction` - Either -1 or 1 that represents the direction that the car wants to turn in. -1 for left, 1 for right.
++ `steer_direction` - Either -1 or 1 that represents the direction that the car wants to turn in. -1 for left, 1 for right.
 
 ## turn_radius(v)
 
 Returns the turning radius of the car.
 
-`v` - A number that represent the forward velocity of the car.
++ `v` - A number that represent the forward velocity of the car.
 
 ## curvature(v)
 
 Returns the curvature of the turning radius of the car.
 
-`v` - A number that represent the forward velocity of the car.
++ `v` - A number that represent the forward velocity of the car.
 
 ## in_field(point, radius)
 

@@ -151,7 +151,15 @@ Note: This value isn't meant to be modified by your bot.
 
 ### future_ball_location_slice
 
-Instead of going to where the ball *is*, the bot will try to be smart and go to where the ball *will be*. Default 180.
+Earliest that the enemy can be at the ball. Default 180.
+
+Note: This value won't change unless your bot changes it.
+
+## min_intercept_slice
+
+Earliest that the bot itself can be at the ball. Default 180.
+
+Note: This value won't change unless your bot changes it.
 
 ### ball_prediction_struct
 
@@ -514,7 +522,7 @@ The Matrix3's sole purpose is to convert roll, pitch, and yaw data from the game
 
 ### data
 
-A list of the `[forward, left, up]` determined by the input data.
+A list of the `[forward, right, up]` determined by the input data.
 
 Note: This value isn't meant to be modified by your bot.
 
@@ -524,7 +532,7 @@ Equivalent to `data[0]`.
 
 Note: This value isn't meant to be modified by your bot.
 
-### left
+### right
 
 Equivalent to `data[1]`.
 
