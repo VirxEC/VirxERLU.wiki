@@ -1,6 +1,6 @@
 # util/agent.py
 
-## VirxERLU(BaseAgent)
+## VirxERLU(StandaloneBot)
 
 ### tournament
 
