@@ -9,6 +9,11 @@ Use: When `True`, it disables debugging. Set to `True` when you aren't going to 
 
 Note: You MUST set this value by hand before you launch you bot.
 
+### true_name
+
+This is your bot's "true name" - Basically, if you're bot's name is "ABot" but there's more than one of your bot in the game, this value will always be just "ABot"
+
+Note: This value isn't meant to be modified by your bot.
 ### gravity
 
 The current gravity represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector), based on the current mutator settings.
@@ -27,7 +32,7 @@ One of 5 strings: "default", "unlimited", "slow recharge", "fast recharge", or "
 
 Note: This value isn't meant to be modified by your bot.
 
-## game_mode
+### game_mode
 
 One of 6 strings: "Soccer", "Hoops", "Dropshot", "Hockey", "Rumble", or "Heatseeker" - based on the current mutator settings.
 
@@ -97,7 +102,7 @@ Note: Use `push(self, routine)` and `pop(self)` to modify this value.
 
 The amount of time the game has been running for.
 
-Note: This value isn't meant to be modified by your bot. It's a shortcut for `game.time`.  
+Note: This value isn't meant to be modified by your bot. It's a shortcut for `game.time`.
 
 ### controller
 
@@ -149,13 +154,19 @@ The offset from the center of the ball that the bot can still hit the ball from.
 
 Note: This value isn't meant to be modified by your bot.
 
+### delta_time
+
+The time that's passed between the last tick and the current tick.
+
+Note: This value isn't meant to be modified by your bot.
+
 ### future_ball_location_slice
 
 Earliest that the enemy can be at the ball. Default 180.
 
 Note: This value won't change unless your bot changes it.
 
-## min_intercept_slice
+### min_intercept_slice
 
 Earliest that the bot itself can be at the ball. Default 180.
 
@@ -227,6 +238,24 @@ Returns if the stack is empty or not.
 
 ## car_object
 
+### name
+
+The bot's in-game name.
+
+Note: This value isn't meant to be modified by your bot.
+
+### true_name
+
+The bot's "true name" - Basically, if the bot's name is "ABot" but there's more than one of the bot in the game, this value will always be just "ABot"
+
+Note: This value isn't meant to be modified by your bot.
+
+### team
+
+The team that the bot is on - either 0 or 1.
+
+Note: This value isn't meant to be modified by your bot.
+
 ### location
 
 The car's location, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
@@ -296,12 +325,6 @@ Note: This value isn't meant to be modified by your bot.
 ### hitbox
 
 The hitbox of the car, represented by a [`hitbox_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#hitbox_object).
-
-Note: This value isn't meant to be modified by your bot.
-
-### offset
-
-The hitbox's offset on the car, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 Note: This value isn't meant to be modified by your bot.
 
@@ -382,6 +405,32 @@ The hitbox offset.
 
 Note: This value isn't meant to be modified by your bot.
 
+## last_touch
+
+### location
+
+The location of the last touch, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+Note: This value isn't meant to be modified by your bot.
+
+### normal
+
+Which direction the ball was hit from, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+Note: This value isn't meant to be modified by your bot.
+
+### time
+
+The time that the ball was last touched
+
+Note: This value isn't meant to be modified by your bot.
+
+### car
+
+The bot that last touched the ball, represented by a [`car_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#car_object).
+
+Note: This value isn't meant to be modified by your bot.
+
 ## ball_object
 
 ### location
@@ -396,17 +445,9 @@ The velocity of the ball, represented by a [`Vector`](https://github.com/VirxEC/
 
 Note: This value isn't meant to be modified by your bot.
 
-### latest_touched_time
+### last_touch
 
-The time that the ball was last touched.
-
-Note: This value isn't meant to be modified by your bot.
-
-### latest_touched_team
-
-The number of the team that last touched the ball.
-
-Note: This value isn't meant to be modified by your bot.
+Information about the last ball touch, represented by a [`last_touch`](https://github.com/VirxEC/VirxERLU/wiki/Agent#last_touch)
 
 ### get_raw(self)
 
@@ -462,7 +503,7 @@ Note: This value isn't meant to be modified by your bot.
 
 ## game_object
 
-## gravity
+### gravity
 
 The current gravity, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
@@ -671,7 +712,7 @@ Returns the midpoint of the 2 vectors.
 
 + `value` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-## scale(self, value)
+### scale(self, value)
 
 Scales `self` to a magnitude of `value`.
 
