@@ -1,19 +1,27 @@
 # util/agent.py
 
-## VirxERLU(StandaloneBot)
-
-### tournament
+## TOURNAMENT_MODE
 
 Default: `False`
-Use: When `True`, it disables debugging. Set to `True` when you aren't going to be debugging your bot.
+Use: If you're putting your bot in the botpack, or submitting to a tournament, set this value to `True`
 
 Note: You MUST set this value by hand before you launch you bot.
+
+## EXTRA_DEBUGGING
+
+Default: `True`
+Use: Make `False` to enable hot reloading, at the cost of the debugging GUI
+
+Note: You MUST set this value by hand before you launch you bot.
+
+## VirxERLU(StandaloneBot)
 
 ### true_name
 
 This is your bot's "true name" - Basically, if you're bot's name is "ABot" but there's more than one of your bot in the game, this value will always be just "ABot"
 
 Note: This value isn't meant to be modified by your bot.
+
 ### gravity
 
 The current gravity represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector), based on the current mutator settings.
