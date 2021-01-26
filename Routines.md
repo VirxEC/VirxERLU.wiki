@@ -77,13 +77,14 @@ Uses a modest amount of boost, but boost isn't required. When available, it will
 
 Removed. Use [`short_shot`](https://github.com/VirxEC/VirxERLU/wiki/Routines#short_shotself-target) instead.
 
-## goto(self, target, vector=None, brake=False)
+## goto(self, target, vector=None, brake=False, slow=False)
 
 Goes towards the stationary `target`, and tries to face `vector`. Brakes to slow down the bot right on the location, if `brake` is `True`.
 
 + `target` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `vector` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). If `None`, then the bot will just go towards `target`.
 + `brake` - A boolean. If `True`, it will do a bit of math to determine the exact point to start braking that will have the bot stop extremely close to `target`.
++ `slow` - A boolean. If `True`, it forces the car to slow down a bit when it gets close to `target`.
 
 ## retreat(self)
 

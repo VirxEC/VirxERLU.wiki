@@ -46,6 +46,12 @@ One of 6 strings: "Soccer", "Hoops", "Dropshot", "Hockey", "Rumble", or "Heatsee
 
 Note: This value isn't meant to be modified by your bot.
 
+### ball_radius
+
+One of 4 values: 92.75 (default), 69.25 (small), 139.5 (large), or 239.75 (gigantic) - based on the current mutator settings.
+
+Note: This value isn't meant to be modified by your bot.
+
 ### friends
 
 A list of the bot's teammates. Each bot is represented by a [`car_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#car_object).
@@ -153,12 +159,6 @@ if self.odd_tick == 0:
 if self.odd_tick % 2 == 0:
     pass
 ```
-
-Note: This value isn't meant to be modified by your bot.
-
-### best_shot_value
-
-The offset from the center of the ball that the bot can still hit the ball from.
 
 Note: This value isn't meant to be modified by your bot.
 
@@ -593,6 +593,15 @@ Equivalent to `data[2]`.
 
 Note: This value isn't meant to be modified by your bot.
 
+### from_rotator(rotator)
+
+Creates a Matrix3 object from another object that defines the properties roll, pitch and yaw.
+
+Example:
+```python
+Matrix3.from_rotator(packet.game_cars[self.index].physics.rotation)
+```
+
 ### dot(self, vector)
 
 Localizes a vector rooted in the center of the field, and returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
@@ -621,17 +630,14 @@ The Y coordinate. Defaults to 0.
 
 The Z coordinate. Defaults to 0.
 
-### int(self)
+### from_vector
 
-REMOVED. Use `round(Vector())` instead.
+Creates a Vector object from another object that defines the properties x, y and z.
 
-### tuple(self)
-
-REMOVED. Use `tuple(Vector())` instead.
-
-### list(self)
-
-REMOVED. Use `list(Vector())` instead.
+Example:
+```python
+Vector.from_vector(packet.game_cars[self.index].physics.location)
+```
 
 ### magnitude(self)
 
