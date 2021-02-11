@@ -9,6 +9,7 @@ Questions? I might have an answer! Ask me on my Discord -> https://discord.gg/5A
 + [util/utils.py](https://github.com/VirxEC/VirxERLU/wiki/Utils)
 + [util/tools.py](https://github.com/VirxEC/VirxERLU/wiki/Tools)
 + [util/routines.py](https://github.com/VirxEC/VirxERLU/wiki/Routines)
++ [VirxERLU-CLib (aka VirxRLCU)](https://github.com/VirxEC/VirxERLU/wiki/VirxERLU-CLib)
 
 ## ABot (VirxERLU's example bot)
 
