@@ -24,7 +24,7 @@ Note: This value isn't meant to be modified by your bot.
 
 ### gravity
 
-The current gravity represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector), based on the current mutator settings.
+The current gravitational acceleration represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector), based on the current mutator settings.
 
 Note: This value isn't meant to be modified by your bot.
 
@@ -513,7 +513,7 @@ Note: This value isn't meant to be modified by your bot.
 
 ### gravity
 
-The current gravity, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+The current gravitational acceleration represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 Note: This value isn't meant to be modified by your bot.
 
