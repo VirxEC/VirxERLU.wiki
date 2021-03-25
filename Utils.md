@@ -178,11 +178,29 @@ Return whether or not a 2d point is inside a 2d quadrilateral
 
 Returns the approximate perimeter of an ellipse.
 
-`a` - A number representing 1 of the 2 radii of the ellipse.
-`b` - A number representing the other radius of the ellipse.
++ `a` - A number representing 1 of the 2 radii of the ellipse.
++ `b` - A number representing the other radius of the ellipse.
 
 ## dodge_impluse(agent)
 
 Returns the maximum speed gain from a flip or wave dash.
 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
+
+## ray_intersects_with_line(origin, direction, point1, point2)
+
+Returns whether or not a ray intersects with a line.
+
++ `origin` - The origin of the ray on the field, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `direction` - The direction of the ray, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `point1` - The first point of the line, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
++ `point2` - The second point of the line, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+## ray_intersects_with_sphere(origin, direction, center, radius)
+
+Returns whether or not a ray intersects with a sphere.
+
++ `origin` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) representing the origin of the ray on the field.
++ `direction` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) representing the direction of the ray.
++ `center` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) representing the center of the sphere on the field.
++ `radius` - A number representing the radius of the sphere.

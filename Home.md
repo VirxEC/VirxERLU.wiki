@@ -56,7 +56,7 @@ class Bot(VirxERLU):
 
         # If we have less than 36 boost
         # TODO this bot will go for boost no matter what - this is AWFUL, especially in a 1v1!
-        if self.me.boost < 36:
+        if self.me.boost < 36 and self.boost_amount != "no boost":
             # If the stack is clear
             if self.is_clear():
                 # Get a list of all of the large, active boosts
@@ -145,6 +145,11 @@ class Bot(VirxERLU):
         if not self.is_clear():
             # Clear the stack
             self.clear()
+
+    def handle_tmcp_packet(self, packet):
+        super().handle_tmcp_packet(packet)
+
+        self.print(packet)
 
     def handle_match_comm(self, msg):
         # NOTE This is for handling any incoming match communications

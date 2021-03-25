@@ -48,7 +48,7 @@ Note: This value isn't meant to be modified by your bot.
 
 ### ball_radius
 
-One of 4 values: 92.75 (default), 69.25 (small), 139.5 (large), or 239.75 (gigantic) - based on the current mutator settings.
+The radius of the ball - based on the current mutator settings.
 
 Note: This value isn't meant to be modified by your bot.
 
@@ -330,6 +330,12 @@ The index of the car.
 
 Note: This value isn't meant to be modified by your bot.
 
+### land_time
+
+The time that the car landed on the ground.
+
+Note: This value isn't meant to be modified by your bot.
+
 ### hitbox
 
 The hitbox of the car, represented by a [`hitbox_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#hitbox_object).
@@ -413,6 +419,28 @@ The hitbox offset.
 
 Note: This value isn't meant to be modified by your bot.
 
+## hitbox_sphere
+
+### diameter
+
+The diameter of the hitbox.
+
+Note: This value isn't meant to be modified by your bot.
+
+## hitbox_cylinder
+
+### height
+
+The height of the hitbox.
+
+Note: This value isn't meant to be modified by your bot.
+
+### diameter
+
+The diameter of the hitbox.
+
+Note: This value isn't meant to be modified by your bot.
+
 ## last_touch
 
 ### location
@@ -439,6 +467,18 @@ The bot that last touched the ball, represented by a [`car_object`](https://gith
 
 Note: This value isn't meant to be modified by your bot.
 
+## ball_shape
+
+### type
+
+A number that's `0` for a cube/cuboid, `1` for a sphere, and `2` for a cylinder.
+
+Cubes/cuboids are represented by a [`hitbox_object`](https://github.com/VirxEC/VirxERLU/wiki/Agent#hitbox_object).
+
+Spheres are represented by a [`hitbox_sphere`](https://github.com/VirxEC/VirxERLU/wiki/Agent#hitbox_object).
+
+Cylinder are represented by a [`hitbox_cylinder`](https://github.com/VirxEC/VirxERLU/wiki/Agent#hitbox_object).
+
 ## ball_object
 
 ### location
@@ -456,6 +496,10 @@ Note: This value isn't meant to be modified by your bot.
 ### last_touch
 
 Information about the last ball touch, represented by a [`last_touch`](https://github.com/VirxEC/VirxERLU/wiki/Agent#last_touch)
+
+### shape
+
+Information about the ball's hitbox, represented by a [`ball_shape`](https://github.com/VirxEC/VirxERLU/wiki/Agent#ball_shape)
 
 ### get_raw(self)
 
