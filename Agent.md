@@ -244,6 +244,43 @@ Clears the stack.
 
 Returns if the stack is empty or not.
 
+### get_minimum_game_time_to_ball(self)
+
+This is a method that your bot must implement if it wants the built-in VirxERLU TMCP handler to not send out `-1` with the TMCP action `READY`.
+
+Example:
+
+```python
+def get_minimum_game_time_to_ball(self):
+    shot = tools.find_any_shot(self)
+    return -1 if shot is None else shot.intercept_time
+```
+
+### handle_tmcp_packet(self, packet)
+
+Gets called any time there's a new TMCP packet.
+
+By default, it set's the corresponding bot's `tmcp_action` property to the `action` key in the packet.
+
+You may extend this if you wish to customize it.
+
+Example:
+
+```python
+def handle_tmcp_packet(self, packet):
+    super().handle_tmcp_packet(packet)
+
+    # do stuff with packet
+    if packet.get('action').upper() == "BOOST":
+        self.print(f"{packet['index']} is going to try and demo {packet['action']['target']}!")
+```
+
+### create_tmcp_packet(self)
+
+Converts the current state of the bot into a TMCP packet.
+
+You may override this if you wish to customize it.
+
 ## car_object
 
 ### name
@@ -348,11 +385,11 @@ A normalized [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) po
 
 Note: This value isn't meant to be modified by your bot. This is also an alias of `orientation.forward`.
 
-### left
+### right
 
-A normalized [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) pointing left relative to the cars orientation and location.
+A normalized [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) pointing right relative to the cars orientation and location.
 
-Note: This value isn't meant to be modified by your bot. This is also an alias of `orientation.left`.
+Note: This value isn't meant to be modified by your bot. This is also an alias of `orientation.right`.
 
 ### up
 
@@ -360,18 +397,52 @@ A normalized [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) po
 
 Note: This value isn't meant to be modified by your bot. This is also an alias of `orientation.up`.
 
+### rotation
+
+A `tuple` of the car's orientation in the format `(forward, right, up)`.
+
+Note: This value isn't meant to be modified by your bot. This is also an alias of `orientation.rotation`.
+
+### pitch
+
+A number representing the pitch of the car. Goes from `-PI` to `PI`.
+
+Note: This value isn't meant to be modified by your bot. This is also an alias of `orientation.pitch`.
+
+### yaw
+
+A number representing the yaw of the car. Goes from `-PI` to `PI`. This is also an alias of `orientation.yaw`.
+
+Note: This value isn't meant to be modified by your bot.
+
+### roll
+
+A number representing the roll of the car. Goes from `-PI` to `PI`. This is also an alias of `orientation.roll`.
+
+Note: This value isn't meant to be modified by your bot.
+
 ### local(self, value)
 
 Localizes a value according to the car's orientation. Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). Don't use this unless you know what you're doing - you should look into `local_velocity(self, velocity=None)` and `local_location(self, location)`.
 
 + `value` - A value rooted in the center of the field to be localized.
 
+Note: The opposite of this function is [`global_`](https://github.com/VirxEC/VirxERLU/wiki/Agent#global_self-value)
+
+### global_(self, value)
+
+Globalizes a local value according to the car's orientation. Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). Don't use this unless you know what you're doing - you should look into `global_location(self, location)`.
+
++ `value` - A value rooted in the car's orientation to be globalized.
+
+Note: The opposite of this function is [`local`](https://github.com/VirxEC/VirxERLU/wiki/Agent#localself-value)
+
 ### local_velocity(self, velocity=None)
 
 Localizes a velocity according to the car's orientation. Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 + x is the velocity forwards (+) or backwards (-) relative to the car.
-+ y is the velocity to the left (+) or right (-) relative to the car.
++ y is the velocity to the right (+) or left (-) relative to the car.
 + z if the velocity upwards (+) or downwards (-) relative to the car.
 
 + `velocity` - A velocity [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector). If a value isn't passed, it will default to the car's own velocity.
@@ -381,10 +452,32 @@ Localizes a velocity according to the car's orientation. Returns a [`Vector`](ht
 Localizes a location according to the car's orientation. Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
 + x is how far the location is forwards (+) or backwards (-) relative to the car.
-+ y is how far the location is to the left (+) or right (-) relative to the car.
++ y is the velocity to the right (+) or left (-) relative to the car.
 + z is how far the location is upwards (+) or downwards (-) relative to the car.
 
 + `location` - A location [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+Note: The opposite of this function is [`global_location`](https://github.com/VirxEC/VirxERLU/wiki/Agent#global_locationself-value)
+
+### global_location(self, location)
+
+Globalizes a local location according to the car's orientation. Returns a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
++ `location` - A local location [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
+
+Note: The opposite of this function is [`local_location`](https://github.com/VirxEC/VirxERLU/wiki/Agent#local_locationself-value)
+
+### local_flatten(self, value)
+
+Locally flattens a global value according to the car's orientation.
+
++ `value` - A value rooted in the center of the field to be locally flattened.
+
+### local_flatten_location(self, location)
+
+Locally flattens a global location according to the car's orientation.
+
++ `location` - A location rooted in the center of the field to be locally flattened.
 
 ### get_raw(self, agent, force_on_ground=False)
 
@@ -613,7 +706,25 @@ Note: This value isn't meant to be modified by your bot.
 
 The Matrix3's sole purpose is to convert roll, pitch, and yaw data from the gametickpacket into an orientation matrix.
 
-### data
+### pitch
+
+A number representing the pitch of the car. Goes from `-PI` to `PI`.
+
+Note: This value isn't meant to be modified by your bot.
+
+### yaw
+
+A number representing the yaw of the car. Goes from `-PI` to `PI`.
+
+Note: This value isn't meant to be modified by your bot.
+
+### roll
+
+A number representing the roll of the car. Goes from `-PI` to `PI`.
+
+Note: This value isn't meant to be modified by your bot.
+
+### rotation
 
 A list of the `[forward, right, up]` determined by the input data.
 
@@ -642,9 +753,21 @@ Note: This value isn't meant to be modified by your bot.
 Creates a Matrix3 object from another object that defines the properties roll, pitch and yaw.
 
 Example:
+
 ```python
-Matrix3.from_rotator(packet.game_cars[self.index].physics.rotation)
+my_matrix = Matrix3.from_rotator(packet.game_cars[self.index].physics.rotation)
 ```
+
+### from_direction(direction, up)
+
+Creates a Matrix3 object from some forward direction and some up direction.
+
+Example:
+
+```python
+my_matrix = Matrix3.from_rotator(Vector(1, 0, 0), Vector(0, 0, 1))
+```
+
 
 ### dot(self, vector)
 
@@ -679,8 +802,9 @@ The Z coordinate. Defaults to 0.
 Creates a Vector object from another object that defines the properties x, y and z.
 
 Example:
+
 ```python
-Vector.from_vector(packet.game_cars[self.index].physics.location)
+my_vector = Vector.from_vector(packet.game_cars[self.index].physics.location)
 ```
 
 ### magnitude(self)

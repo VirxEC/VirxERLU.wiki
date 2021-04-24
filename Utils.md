@@ -45,11 +45,25 @@ Alters the agent's controller to accelerate to a given speed using throttle and 
 + `agent` - An instance of VirxERLU. If you're running this from an instance of VirxERLU, pass in `self`.
 + `target_speed` - A number between -1410 and 2300.
 
+
+## curvature_to_velocity(curve)
+
+Returns the velocity of the car from the car's turning curvature.
+
++ `curve` - A number that represents the turning curvature of the car.
+
+Example:
+
+```python
+turn_rad = turn_radius(abs(agent.me.local_velocity().x))
+velocity_from_turn_rad = curvature_to_velocity(1 / turn_rad)
+```
+
 ## throttle_acceleration(car_velocity_x)
 
 Returns the acceleration that the throttle can give when set to 1 when the car is traveling at `car_velocity_x` speed.
 
-+ `car_velocity_x` - A number that represent the forward velocity of the car.
++ `car_velocity_x` - A number that represents the forward velocity of the car.
 
 ## is_inside_turn_radius(turn_rad, local_target, steer_direction)
 
@@ -63,13 +77,13 @@ Returns whether or not the car needs to use handbrake to reach `local_target`.
 
 Returns the turning radius of the car.
 
-+ `v` - A number that represent the forward velocity of the car.
++ `v` - A number that represents the forward velocity of the car.
 
 ## curvature(v)
 
 Returns the curvature of the turning radius of the car.
 
-+ `v` - A number that represent the forward velocity of the car.
++ `v` - A number that represents the forward velocity of the car.
 
 ## in_field(point, radius)
 
@@ -196,11 +210,49 @@ Returns whether or not a ray intersects with a line.
 + `point1` - The first point of the line, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 + `point2` - The second point of the line, represented by a [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector).
 
-## ray_intersects_with_sphere(origin, direction, center, radius)
+## ray_intersects_with_circle(origin, direction, center, radius)
 
-Returns whether or not a ray intersects with a sphere.
+Returns whether or not a ray intersects with a circle.
 
 + `origin` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) representing the origin of the ray on the field.
 + `direction` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) representing the direction of the ray.
-+ `center` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) representing the center of the sphere on the field.
-+ `radius` - A number representing the radius of the sphere.
++ `center` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) representing the center of the circle on the field.
++ `radius` - A number representing the radius of the circle.
+
+## min_non_neg(x, y)
+
+Returns the smallest non-negative value.
+
++ `x` - A number.
++ `y` - A number.
+
+## vertex_quadratic_solve_for_x_min_non_neg(a, h, k, y)
+
+Plugs a, h, k and y into a quadratic's vertex form (`y = a(x - h)^2 + k`) and return the lowest non-negative value of x.
+
++ `a` - A number.
++ `h` - A number.
++ `k` - A number.
++ `y` - A number.
+
+## get_landing_time(fall_distance, falling_time_until_terminal_velocity, falling_distance_until_terminal_velocity, terminal_velocity, k, h, g)
+
+Returns the time that the object will land on some plane when accounting for gravity and terminal velocity.
+
++ `fall_distance` - A number. The distance to some plane.
++ `falling_time_until_terminal_velocity` - A number. The time until the object reaches terminal velocity.
++ `falling_distance_until_terminal_velocity` - A number. The distance until the object reaches terminal velocity.
++ `terminal_velocity` - A number. The terminal velocity of the object.
++ `k` - A number. The `k` value in a quadratic's vertex form (`y = a(x - h)^2 + k`).
++ `h` - A number. The `h` value in a quadratic's vertex form (`y = a(x - h)^2 + k`).
++ `g` - A number. The current world gravity in the z axis.
+
+## find_landing_plane(l, v, g)
+
+Find the plane (side wall, back wall, ceiling, or floor) that the car will collide with first
+
++ `l` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) which represents the location of the car.
++ `v` - A [`Vector`](https://github.com/VirxEC/VirxERLU/wiki/Agent#vector) which represents the velocity of the car.
++ `g` - A number that represents the z value of the world gravity. [See `gravity` under `VirxERLU` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#gravity).
+
+Return a number. `0` and `1` for the side walls, `2` and `3` for the back walls, `4` for the ceiling and `5` for the floor.

@@ -50,16 +50,6 @@ Returns an object with the following keys:
 + `fast` - If the shot is an aerial, this is if the aerial is a fast aerial or not. Either a `1` or `0`, where `1` represents `True` and `0` represents `False`.
 + `shot_type` - `0` for ground shot, `1` for jump shot, `2` for double jump shot, and `3` for aerial shot.
 
-## find_landing_plane(car_location, car_velocity, gravity_z)
-
-Find the plane (side wall, back wall, ceiling, or floor) that the car will collide with first
-
-+ `car_location` - A tuple of 3 numbers, which represents the location of the car in the format `(x, y, z)`.
-+ `car_velocity` - A tuple of 3 numbers, which represents the velocity of the car in the format `(x, y, z)`.
-+ `gravity_z` - A number that represents the z value of the world gravity. [See `gravity` under `VirxERLU` in `util/agent.py`](https://github.com/VirxEC/VirxERLU/wiki/Agent#gravity).
-
-Return a number. `0` and `1` for the side walls, `2` and `3` for the back walls, `4` for the ceiling and `5` for the floor.
-
 ## get_jump_time(car_to_target_z, car_z_velocity, gravity_z)
 
 Get the time required to jump and reach the target height
